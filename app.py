@@ -44,7 +44,7 @@ if st.button("Analyze"):
         ioc_type = detect_ioc_type(ioc)
         st.write(f"🔍 Detected IOC Type: **{ioc_type.upper()}**")
 
-        # Fix 1: explicit guard for unknown IOC type
+        
         if ioc_type == "unknown":
             st.error("Unrecognized IOC type. Please enter a valid IP, domain, URL, or hash.")
             st.stop()
@@ -63,7 +63,7 @@ if st.button("Analyze"):
         # VirusTotal
         st.subheader("🛡️ VirusTotal Summary")
         vt_url = vt_url_for(ioc, ioc_type)
-        vt_headers = {"x-apikey": VT_API_KEY}  # Fix 2: distinct variable name
+        vt_headers = {"x-apikey": VT_API_KEY}  
 
         try:
             resp = requests.get(vt_url, headers=vt_headers)
@@ -71,7 +71,7 @@ if st.button("Analyze"):
                 stats = resp.json()["data"]["attributes"]["last_analysis_stats"]
                 harmless = stats.get("harmless", 0)
                 malicious = stats.get("malicious", 0)
-                suspicious = stats.get("suspicious", 0)  # Fix 3: added suspicious
+                suspicious = stats.get("suspicious", 0) 
                 st.write(f"**Harmless:** {harmless}")
                 st.write(f"**Malicious:** {malicious}")
                 st.write(f"**Suspicious:** {suspicious}")
@@ -85,7 +85,7 @@ if st.button("Analyze"):
             st.subheader("⚠️ AbuseIPDB Summary")
             try:
                 abuse_url = "https://api.abuseipdb.com/api/v2/check"
-                abuse_headers = {"Key": ABUSEIPDB_API_KEY, "Accept": "application/json"}  # Fix 2: distinct variable name
+                abuse_headers = {"Key": ABUSEIPDB_API_KEY, "Accept": "application/json"}
                 params = {"ipAddress": ioc, "maxAgeInDays": 90}
                 resp = requests.get(abuse_url, headers=abuse_headers, params=params)
                 if resp.status_code == 200:
