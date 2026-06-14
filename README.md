@@ -1,6 +1,6 @@
 # Threat Intelligence Dashboard
 
-A lightweight OSINT tool for analyzing Indicators of Compromise (IOCs). Enter an IP, domain, URL, or file hash — get back consolidated threat intelligence from multiple sources in one place.
+A lightweight OSINT tool for analyzing Indicators of Compromise (IOCs). Enter an IP, domain, URL, or file hash to get back consolidated threat intelligence from multiple sources in one place.
 
 Built as a practical alternative to expensive enterprise tools, aimed at students, entry-level analysts, and anyone doing quick IOC lookups.
 
